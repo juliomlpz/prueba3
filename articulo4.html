@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA Responsable | Ética en la IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #f1f5f9;
+        color: #0f172a;
+        line-height: 1.6;
+    }
+
+    /* ========== NAVBAR COMPLETA ========== */
+    .navbar {
+        background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 2rem;
+    }
+
+    .nav-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 0;
+    }
+
+    .logo i {
+        font-size: 2rem;
+        color: #818cf8;
+    }
+
+    .logo h1 {
+        font-size: 1.5rem;
+        color: white;
+        font-weight: 700;
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 0.5rem;
+        list-style: none;
+        flex-wrap: wrap;
+    }
+
+    .nav-item {
+        position: relative;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 1rem 1.25rem;
+        color: #e2e8f0;
+        text-decoration: none;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+    }
+
+    .nav-link i {
+        font-size: 0.9rem;
+    }
+
+    .nav-link:hover {
+        background: rgba(129, 140, 248, 0.2);
+        color: white;
+    }
+
+    .submenu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background: white;
+        min-width: 250px;
+        border-radius: 12px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        z-index: 100;
+        list-style: none;
+    }
+
+    .nav-item:hover .submenu {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .submenu li a {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        color: #1e293b;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .submenu li a:hover {
+        background: #f1f5f9;
+        color: #4f46e5;
+        padding-left: 1.75rem;
+    }
+
+    .submenu li:last-child a {
+        border-bottom: none;
+    }
+
+    /* Buscador */
+    .search-container {
+        position: relative;
+    }
+
+    .search-input {
+        padding: 0.6rem 1rem 0.6rem 2.5rem;
+        border: none;
+        border-radius: 50px;
+        background: #334155;
+        color: white;
+        font-size: 0.9rem;
+        width: 250px;
+        transition: all 0.3s ease;
+    }
+
+    .search-input::placeholder {
+        color: #94a3b8;
+    }
+
+    .search-input:focus {
+        outline: none;
+        background: #475569;
+        width: 300px;
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+        font-size: 0.9rem;
+    }
+
+    .search-results {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background: white;
+        min-width: 300px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        margin-top: 0.5rem;
+        display: none;
+        max-height: 400px;
+        overflow-y: auto;
+        z-index: 1000;
+    }
+
+    .search-results.active {
+        display: block;
+    }
+
+    .search-result-item {
+        padding: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .search-result-item:hover {
+        background: #f1f5f9;
+    }
+
+    .search-result-item h4 {
+        font-size: 0.9rem;
+        margin-bottom: 0.25rem;
+        color: #1e293b;
+    }
+
+    .search-result-item p {
+        font-size: 0.75rem;
+        color: #64748b;
+    }
+
+    /* ========== ESTILOS DEL ARTÍCULO ========== */
+    .article-container {
+        max-width: 900px;
+        margin: 3rem auto;
+        padding: 2rem;
+        background: white;
+        border-radius: 1rem;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .article-header {
+        margin-bottom: 2rem;
+    }
+
+    .article-category {
+        display: inline-block;
+        background: linear-gradient(135deg, #4f46e5, #818cf8);
+        color: white;
+        padding: 0.25rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .article-header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .article-meta {
+        display: flex;
+        gap: 1.5rem;
+        color: #64748b;
+        font-size: 0.9rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .article-image {
+        width: 100%;
+        border-radius: 0.75rem;
+        margin: 2rem 0;
+    }
+
+    .article-content {
+        line-height: 1.8;
+    }
+
+    .article-content h2 {
+        margin: 2rem 0 1rem;
+        color: #4f46e5;
+    }
+
+    .article-content p {
+        margin-bottom: 1.5rem;
+    }
+
+    .btn-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #4f46e5;
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-top: 2rem;
+        transition: all 0.3s;
+    }
+
+    .btn-back:hover {
+        background: #4338ca;
+        gap: 0.75rem;
+    }
+
+    .footer {
+        background: #0f172a;
+        color: white;
+        text-align: center;
+        padding: 2rem;
+        margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+        .nav-main {
+            flex-direction: column;
+        }
+        
+        .article-container {
+            margin: 1rem;
+            padding: 1rem;
+        }
+        
+        .article-header h1 {
+            font-size: 1.8rem;
+        }
+        
+        .search-input {
+            width: 100%;
+        }
+        
+        .submenu {
+            position: static;
+            display: none;
+        }
+        
+        .nav-item:hover .submenu {
+            display: block;
+        }
+    }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-main">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>IA Responsable</h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-home"></i> Inicio
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-newspaper"></i> Artículos
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="articulo1.html"><i class="fas fa-balance-scale"></i> Ética en la IA</a></li>
+                        <li><a href="articulo2.html"><i class="fas fa-exclamation-triangle"></i> Riesgos de la IA</a></li>
+                        <li><a href="articulo3.html"><i class="fas fa-graduation-cap"></i> IA en Educación</a></li>
+                        <li><a href="articulo4.html"><i class="fas fa-chart-line"></i> Sesgos Algorítmicos</a></li>
+                        <li><a href="articulo5.html"><i class="fas fa-shield-alt"></i> Privacidad Digital</a></li>
+                        <li><a href="articulo6.html"><i class="fas fa-clipboard-list"></i> Buenas Prácticas</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-tags"></i> Categorías
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <ul class="submenu">
+                        <li><a href="#"><i class="fas fa-balance-scale"></i> Ética</a></li>
+                        <li><a href="#"><i class="fas fa-shield-virus"></i> Seguridad</a></li>
+                        <li><a href="#"><i class="fas fa-graduation-cap"></i> Educación</a></li>
+                        <li><a href="#"><i class="fas fa-chart-line"></i> Tecnología</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item">
+                    <a href="index.html#videos" class="nav-link">
+                        <i class="fas fa-video"></i> Videos
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Buscar artículos..." id="searchInput">
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="article-container">
+    <div class="article-header">
+        <span class="article-category"><i class="fas fa-balance-scale"></i> Ética</span>
+        <h1>¿Qué es la ética en la IA?</h1>
+        <div class="article-meta">
+            <span><i class="fas fa-user"></i> Dra. Elena Martínez</span>
+            <span><i class="fas fa-calendar"></i> 15 Enero 2026</span>
+            <span><i class="fas fa-clock"></i> 5 min de lectura</span>
+        </div>
+    </div>
+    
+    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&h=400&fit=crop" class="article-image">
+    
+    <div class="article-content">
+        <p>La ética en inteligencia artificial es un campo multidisciplinario que busca establecer principios y guías para el desarrollo, implementación y uso de sistemas inteligentes. No se trata solo de evitar daños, sino de maximizar los beneficios sociales mientras se minimizan los riesgos.</p>
+        
+        <h2>Principios Fundamentales</h2>
+        <p>Los cuatro pilares de la IA ética son: <strong>transparencia</strong> (los sistemas deben ser explicables), <strong>justicia</strong> (sin sesgos discriminatorios), <strong>responsabilidad</strong> (los desarrolladores responden por sus creaciones) y <strong>privacidad</strong> (protección de datos personales).</p>
+        
+        <h2>Importancia en la Actualidad</h2>
+        <p>Empresas como Google, Microsoft y OpenAI han adoptado estos principios, implementando comités de ética y procesos de auditoría algorítmica. Sin embargo, aún queda mucho camino por recorrer para estandarizar estas prácticas globalmente.</p>
+        
+        <h2>Conclusión</h2>
+        <p>La ética en IA no es una opción, es una necesidad imperativa para garantizar que la tecnología sirva a la humanidad de manera justa y equitativa.</p>
+    </div>
+    
+    <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Volver al inicio</a>
+</div>
+
+<footer class="footer">
+    <p>© 2026 IA Responsable | Promoviendo el uso ético de la inteligencia artificial</p>
+    <p style="margin-top: 0.5rem;">
+        <i class="fab fa-twitter"></i> &nbsp; <i class="fab fa-linkedin"></i> &nbsp; <i class="fab fa-github"></i>
+    </p>
+</footer>
+
+<script>
+    // Buscador para artículos
+    const articulosBusqueda = [
+        { id: 1, titulo: "¿Qué es la ética en la IA?", categoria: "Ética", resumen: "Principios fundamentales para un uso responsable.", url: "articulo1.html" },
+        { id: 2, titulo: "Riesgos de la IA", categoria: "Seguridad", resumen: "Sesgos, privacidad y desinformación.", url: "articulo2.html" },
+        { id: 3, titulo: "IA en educación", categoria: "Educación", resumen: "Impacto en el aprendizaje.", url: "articulo3.html" },
+        { id: 4, titulo: "Sesgos algorítmicos", categoria: "Tecnología", resumen: "Cómo afectan decisiones.", url: "articulo4.html" },
+        { id: 5, titulo: "Privacidad digital", categoria: "Seguridad", resumen: "Protección de datos.", url: "articulo5.html" },
+        { id: 6, titulo: "Buenas prácticas", categoria: "Ética", resumen: "Uso responsable de IA.", url: "articulo6.html" }
+    ];
+
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    if (searchInput) {
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            if (query.length < 2) {
+                searchResults.classList.remove('active');
+                return;
+            }
+            
+            const filtered = articulosBusqueda.filter(a => 
+                a.titulo.toLowerCase().includes(query) || 
+                a.categoria.toLowerCase().includes(query) ||
+                a.resumen.toLowerCase().includes(query)
+            );
+            
+            if (filtered.length > 0) {
+                searchResults.innerHTML = filtered.map(a => `
+                    <div class="search-result-item" onclick="location.href='${a.url}'">
+                        <h4>${a.titulo}</h4>
+                        <p>${a.categoria} - ${a.resumen.substring(0, 60)}...</p>
+                    </div>
+                `).join('');
+                searchResults.classList.add('active');
+            } else {
+                searchResults.innerHTML = '<div class="search-result-item">No se encontraron resultados</div>';
+                searchResults.classList.add('active');
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+    }
+</script>
+</body>
+</html>
